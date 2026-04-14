@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Category</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+</head>
+<body>
+<section>
+
+  <!-- Full height flex container to center content -->
+  <div class="container p-3 d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="row w-100 justify-content-center">
+    
+      <!-- Add/Edit Category Form -->
+      <div class="col-md-5">
+        <div class="card shadow-sm">
+        
+          <div class="card-header text-black text-center">
+            <h5 class="mb-0"><i class="bi bi-pencil-square me-1"></i>Edit Category</h5>
+          </div>
+
+          <!-- ALERT MESSAGES -->
+          <div class="p-3">
+
+            <!-- Success Message -->
+            <div th:if="${session.succMsg}" class="alert alert-success alert-dismissible fade show" role="alert">
+              <span th:text="${session.succMsg}"></span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+            </div>
+
+            <!-- Error Message -->
+            <div th:if="${session.errorMsg}" class="alert alert-danger alert-dismissible fade show" role="alert">
+              <span th:text="${session.errorMsg}"></span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+            </div>
+
+          </div>
+
+          <div class="card-body">
+            <form action="/admin/updateCategory" method="post" enctype="multipart/form-data">
+
+              <!-- Hidden ID -->
+              <input type="hidden" name="id" th:value="${category.id}" >
+
+              <!-- Category Name -->
+              <div class="mb-3">
+                <label for="categoryName" class="form-label">Enter Category Name</label>
+                <input type="text" class="form-control" id="categoryName" name="name"
+                       placeholder="Enter category name" required
+                       th:value="${category.name}">
+              </div>
+
+              <!-- Status Radio Buttons -->
+              <div class="mb-3">
+                <label class="form-label">Status</label><br/>
+                <input type="radio" name="isActive" value="true" id="active"
+                       th:checked="${category.isActive} == true">
+                <label for="active">Active</label>
+
+                <input type="radio" name="isActive" value="false" id="inactive"
+                       th:checked="${category.isActive} == false">
+                <label for="inactive">Inactive</label>
+              </div>
+
+              <!-- File Upload -->
+              <div class="mb-3">
+                <label for="categoryImage" class="form-label">Upload Category Image</label>
+                <input class="form-control" type="file" name="file" id="categoryImage">
+                
+                <!-- Show current image -->
+                <div th:if="${category.imageName}">
+                  <p class="mt-2">Current Image:</p>
+                  <img th:src="@{'/Category_img/' + ${category.imageName} + '?v=' + ${#dates.createNow().getTime()}}"
+                       width="100" height="100" class="img-thumbnail">
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-save2 me-1"></i> Update Category
+              </button>
+
+            </form>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+</section>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

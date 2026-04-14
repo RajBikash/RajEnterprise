@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+</head>
+<body>
+<section>
+ <!-- Only for this page -->
+  <th:block th:fragment="cssBlock">
+    <link rel="stylesheet" th:href="@{/css/cartpage.css}">
+  </th:block>
+  <div class="container mt-5 mb-5">
+    <h2 class="mb-4 text-center fw-bold text-primary">
+      🛒 Your Shopping Cart
+    </h2>
+
+    <!-- ✅ Success / Error Messages -->
+    <div th:if="${successMsg}" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+      <strong>✅</strong> [[${successMsg}]]
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div th:if="${errorMsg}" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+      <strong>⚠️</strong> [[${errorMsg}]]
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- ✅ Cart Table -->
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body p-4">
+        <table class="table table-hover align-middle text-center mb-0">
+          <thead>
+            <tr>
+              <th>SL No</th>
+              <th>Product</th>
+              <th>Image</th>
+              <th>Category</th>
+              <th>Price (₹)</th>
+              <th>Quantity</th>
+              <th>Total Price (₹)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="cart, c : ${carts}" class="table-row-hover">
+              <td data-label="SL No">[[${c.count}]]</td>
+              <td data-label="Product">
+                <h6 class="fw-semibold text-dark mb-0">[[${cart.product.title}]]</h6>
+              </td>
+              <td data-label="Image">
+                <img th:if="${cart.product.image != null}"
+                     th:src="@{'/product_img/' + ${cart.product.image}}"
+                     class="img-thumbnail border shadow-sm"
+                     alt="Product Image"
+                     style="width: 70px; height: 70px; object-fit: contain; background: #f8f9fa; border-radius: 8px;">
+              </td>
+              <td data-label="Category" class="text-secondary">[[${cart.product.category}]]</td>
+              <td data-label="Price (₹)" class="fw-bold text-success">₹ [[${cart.product.discountPrice}]]</td>
+              <td data-label="Quantity">
+                <div style="display:flex; align-items:center; justify-content:center; gap:5px;">
+                  <form th:action="@{/user/cart/decrease}" method="post" style="margin:0;">
+                    <input type="hidden" name="cartId" th:value="${cart.id}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-circle fw-bold"
+                            style="width: 32px; height: 32px;">−</button>
+                  </form>
+                  <span class="fw-bold text-dark">[[${cart.quantity}]]</span>
+                  <form th:action="@{/user/cart/increase}" method="post" style="margin:0;">
+                    <input type="hidden" name="cartId" th:value="${cart.id}">
+                    <button type="submit" class="btn btn-sm btn-outline-success rounded-circle fw-bold"
+                            style="width: 32px; height: 32px;">+</button>
+                  </form>
+                </div>
+              </td>
+              <td data-label="Total (₹)" class="fw-bold text-primary">
+                ₹ [[${cart.quantity * cart.product.discountPrice}]]
+              </td>
+              <td data-label="Actions">
+                <a th:href="@{'/view/' + ${cart.product.id}}" class="btn btn-info btn-sm mb-1 shadow-sm">
+                  🔍 View
+                </a>
+                <form th:action="@{/user/cart/remove}" method="post" style="display:inline;">
+                  <input type="hidden" name="cartId" th:value="${cart.id}">
+                  <button type="submit" class="btn btn-danger btn-sm shadow-sm">🗑 Remove</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ✅ Cart Summary -->
+    <div class="d-flex justify-content-end mt-4">
+      <div class="card card-summary border-0 rounded-4 p-4">
+        <h5 class="fw-bold text-primary mb-3">🧾 Cart Summary</h5>
+        <p class="mb-1"><span class="fw-semibold">Total Items:</span> [[${#lists.size(carts)}]]</p>
+        <p class="mb-3">
+          <span class="fw-semibold">Total Amount:</span>
+          <span class="fw-bold text-success ms-1">₹ [[${totalOrderPrice}]]</span>
+        </p>
+        <a href="/user/checkout"
+           class="btn btn-lg text-white w-100 fw-semibold shadow-sm"
+           style="background: linear-gradient(90deg, #007bff, #00c6ff); border:none;">
+          Proceed to Checkout →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

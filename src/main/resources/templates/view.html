@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Product Details</title>
+</head>
+<body>
+<section>
+
+<div class="container py-5">
+  <div class="row">
+
+ <!-- Product Image -->
+<div class="col-md-5" th:if="${product != null}">
+    <img th:src="@{'/product_img/' + ${product.image} + '?v=' + ${#dates.createNow().time}}"
+         class="img-fluid rounded border"
+         alt="Product Image"
+         style="height: 500px; width: 500px;  display: block; margin: auto; background-color: #fff;">
+</div>
+
+
+
+
+    <!-- Product Info -->
+    <div class="col-md-6">
+
+      <!-- Success Message -->
+      <div th:if="${successMsg}" class="alert alert-success alert-dismissible fade show" role="alert">
+          [[${successMsg}]]
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <!-- Error Message -->
+      <div th:if="${errorMsg}" class="alert alert-danger alert-dismissible fade show" role="alert">
+          [[${errorMsg}]]
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <p class="fw-bold fs-5 mb-3">[[${product.title}]]</p>
+      <p class="mb-4">
+        <span class="fw-bold">Details:</span> <br>
+        [[${product.description}]]
+      </p>
+
+      <h5 class="text mb-3"> 
+        Price: Rs [[${product.discountPrice}]] 
+        <span class="text-muted text-decoration-line-through fs-6 text-secondary">[[${product.Price}]]</span> 
+        <span class="fs-5 text-success">[[${product.discount}]]% off</span> 
+      </h5>
+
+      <p class="mb-3">Category: [[${product.category}]]</p>
+
+      <ul class="list-group mb-3">
+        <li class="list-group-item">
+          📦 Status:
+          <th:block th:if="${product.stock>0}">
+            <strong class="badge bg-success">Available</strong>
+          </th:block>   
+          <th:block th:unless="${product.stock>0}">
+            <strong class="badge bg-warning">Out of stock</strong>
+          </th:block>
+        </li>
+        <li class="list-group-item">⭐ Rating: <strong>4.5/5</strong></li>
+        <li class="list-group-item">🚚 Delivery: <strong>2-4 Days</strong></li>
+      </ul>
+
+      <!-- Features Row: COD, Return, Shipping -->
+      <div class="row text-center mb-3">
+        <div class="col-md-4">
+          <i class="bi bi-cash-coin text-success fs-3"></i>
+          <p class="mb-0"><strong>Cash on Delivery</strong></p>
+        </div>
+        <div class="col-md-4 mb-2">
+          <i class="bi bi-arrow-counterclockwise text-primary fs-3"></i>
+          <p class="mb-0"><strong>7-Day Return</strong></p>
+        </div>
+        <div class="col-md-4 mb-2">
+          <i class="bi bi-truck text-warning fs-3"></i>
+          <p class="mb-0"><strong>Free Shipping</strong></p>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mb-2">
+
+        <!-- Add to Cart -->
+        <th:block th:if="${product.stock > 0}">
+          <form th:action="@{/user/add-to-cart}" method="post" class="w-100">
+            <input type="hidden" name="productId" th:value="${product.id}" />
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+              <i class="bi bi-cart-plus me-2"></i> Add to Cart
+            </button>
+          </form>
+        </th:block> 
+
+        <th:block th:unless="${product.stock > 0}">
+          <button class="btn btn-danger btn-lg w-100" disabled>
+            <i class="bi bi-x-circle-fill me-1"></i> Out of Stock
+          </button>
+        </th:block>
+
+        <!-- Buy Now -->
+        <form th:action="@{/user/buy-now}" method="post" class="w-100">
+          <input type="hidden" name="productId" th:value="${product.id}" />
+          <button type="submit" class="btn btn-success btn-lg w-100">
+            <i class="bi bi-lightning-charge-fill me-2"></i> Buy Now
+          </button>
+        </form>
+
+      </div>
+
+      <a th:href="@{/products}" class="btn btn-outline-secondary w-100">← Back to Products</a>
+
+    </div>
+  </div>
+</div>
+</section>
+</body>
+</html>

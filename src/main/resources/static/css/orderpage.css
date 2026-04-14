@@ -1,0 +1,58 @@
+@charset "UTF-8";
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+      background: linear-gradient(to right, #00bcd4, #9c27b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-success {
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      border: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(to right, #11998e, #38ef7d);
+      transform: scale(1.02);
+    }
+
+    .table th {
+      background-color: #673ab7 !important;
+      color: white;
+    }
+
+    .table td {
+      vertical-align: middle;
+      
+    }
+
+    select.form-select {
+      border-color: #673ab7;
+      
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #512da8;
+    }

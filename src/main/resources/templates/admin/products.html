@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Views product</title>
+  <!-- Optional: Bootstrap JS (for dismissable alert to work) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<section>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">📦 Product List</h2>
+
+    <!-- ✅ Success Alert -->
+    <th:block th:if="${session.succMsg}">
+      <div class="alert alert-success alert-dismissible fade show text-center fw-bold" role="alert">
+        [[${session.succMsg}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+    </th:block>
+
+    <!-- ✅ Error Alert -->
+    <th:block th:if="${session.errorMsg}">
+      <div class="alert alert-danger alert-dismissible fade show text-center fw-bold" role="alert">
+        [[${session.errorMsg}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+    </th:block>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle text-center shadow-sm">
+        <thead class="table-dark">
+          <tr>
+            <th>SL No</th>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Price (₹)</th>
+            <th>Stock</th>
+            <th>Discount(%)</th>
+            <th>Discount Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="product, iterStat : ${products}">
+            <td th:text="${iterStat.index + 1}">1</td>
+            <td>
+             <img th:src="@{'/Product_img/' + ${product.image} + '?v=' + ${#dates.createNow().getTime()}}" 
+     alt="Product Image"
+     class="img-thumbnail" style="width: 60px; height: 60px;">
+ </td>
+            <td th:text="${product.title}"></td>
+            <td th:text="${product.category}"></td>
+       <td>
+  <span th:text="${product.isActive} ? 'Active' : 'Inactive'"
+        th:classappend="${product.isActive} ? 'text-success fw-semibold' : 'text-danger fw-semibold'">
+  </span>
+</td>
+
+
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.stock}"></td>
+            <td><span th:text="${product.discount}"></span> %</td>
+            <td th:text="${product.discountPrice}"></td>
+            <td>
+              <a th:href="@{'/admin/editproduct/' + ${product.id}}" class="btn btn-sm btn-primary me-1">Edit</a>
+              <a th:href="@{'/admin/deleteproduct/' + ${product.id}}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

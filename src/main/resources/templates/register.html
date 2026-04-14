@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<section>
+<!-- ✅ Alert Box Messages -->
+<div class="container mt-4 col-md-6">
+  <th:block th:if="${session.succMsg}">
+    <div class="alert alert-success alert-dismissible fade show fw-bold text-center" role="alert">
+      [[${session.succMsg}]]
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+  </th:block>
+
+  <th:block th:if="${session.errorMsg}">
+    <div class="alert alert-danger alert-dismissible fade show fw-bold text-center" role="alert">
+      [[${session.errorMsg}]]
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+  </th:block>
+</div>
+
+
+
+<div class="container-fluid vh-50">
+  <div class="row h-100">
+    
+    <!-- Left side image -->
+    <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center bg-light">
+      <img src="image/reg-img.png" class="img-fluid w-75 " alt="Register Image">
+    </div>
+    
+    
+
+   <!-- Right side form -->
+<div class="col-md-6 d-flex align-items-center justify-content-center">
+  <div class="card w-100 shadow-lg p-5 mt-4 mb-4 bg-body-tertiary" style="max-width: 800px;">
+    <h3 class="text-center mb-4">Create Your Account</h3>
+    <hr class="text-primary border-4 opacity-100">
+
+    <form action="/saveUser" method="post" enctype="multipart/form-data">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="fullname" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="fullname" placeholder="Enter your name" name="name" required>
+        </div>
+        <div class="col-md-6">
+          <label for="mobile" class="form-label">Mobile No</label>
+          <input type="tel" class="form-control" id="mobile" placeholder="Your mobile No" name="modileNumber" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your Email-id" name="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <textarea class="form-control" id="address" rows="2" placeholder="Enter your address" name="address" required></textarea>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <label for="city" class="form-label">City</label>
+          <input type="text" class="form-control" id="city" placeholder="City name" name="city" required>
+        </div>
+        <div class="col-md-4">
+          <label for="state" class="form-label">State</label>
+          <input type="text" class="form-control" id="state" placeholder="Enter your state" name="state" required>
+        </div>
+        <div class="col-md-4">
+          <label for="pincode" class="form-label">Pincode</label>
+          <input type="text" class="form-control" id="pincode" placeholder="PIN-code" name="pincode" required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" placeholder="Enter password" name="password" required>
+        </div>
+        <div class="col-md-6">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password" name="cpassword" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="profileImage" class="form-label">Profile Image</label>
+        <input type="file" class="form-control" id="profileImage" name="img" required>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Register</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+</section>
+
+</body>
+</html>

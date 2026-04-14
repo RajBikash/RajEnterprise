@@ -1,0 +1,148 @@
+/* 🎨 cart.css — Stylish and Responsive Cart Page */
+
+body {
+  background: linear-gradient(135deg, #f9fbff, #e6f0ff);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- HEADER ---------- */
+h2 {
+  color: #007bff;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  border-radius: 20px !important;
+  transition: all 0.3s ease;
+  background: #ffffff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- TABLE ---------- */
+.table-container {
+  max-height: 420px; /* ≈ shows around 5 items */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #007bff #e9f3ff;
+}
+
+/* For WebKit browsers */
+.table-container::-webkit-scrollbar {
+  width: 8px;
+}
+.table-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #007bff, #00c6ff);
+  border-radius: 10px;
+}
+.table-container::-webkit-scrollbar-track {
+  background: #f1f5ff;
+  border-radius: 10px;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  color: #fff;
+}
+
+.table-row-hover:hover {
+  background-color: #f8fbff !important;
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  transition: all 0.25s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-outline-success:hover {
+  background-color: #28a745;
+  color: white;
+}
+
+/* ---------- CART SUMMARY ---------- */
+.card-summary {
+  background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tr {
+    margin-bottom: 1rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    padding: 10px;
+  }
+
+  .table td {
+    text-align: right;
+    padding: 8px 10px;
+    position: relative;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: 50%;
+    text-align: left;
+    font-weight: 600;
+    color: #007bff;
+  }
+
+  img {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .card-summary {
+    width: 100%;
+  }
+}

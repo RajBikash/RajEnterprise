@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Product</title>
+</head>
+<body>
+<section>
+
+<div class="container col-md-8 mt-4 mb-5">
+  <div class="card shadow rounded-4">
+    <div class="card-header bg-primary text-white text-center rounded-top-4">
+      <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Product Information</h5>
+    </div>
+
+    <!-- Success/Error Message -->
+    <div class="p-3">
+      <th:block th:if="${session.succMsg}">
+        <div class="alert alert-success text-center">[[${session.succMsg}]]</div>
+        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+      </th:block>
+
+      <th:block th:if="${session.errorMsg}">
+        <div class="alert alert-danger text-center">[[${session.errorMsg}]]</div>
+        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+      </th:block>
+    </div>
+
+    <div class="card-body">
+      <form action="/admin/updateProduct" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" th:value="${product.id}" />
+
+        <!-- Product Name & Category -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-control" name="title"
+                   th:value="${product.title}" placeholder="Enter product name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Category</label>
+            <select class="form-select" name="category" required>
+              <option disabled>Choose category</option>
+              <option th:each="c : ${categories}" 
+                      th:value="${c.name}" 
+                      th:text="${c.name}" 
+                      th:selected="${c.name == product.category}">
+              </option>
+            </select>
+          </div>
+        </div>		
+        
+        <div class="mb-3">
+              <label class="form-label">Status</label><br/>
+              <input type="radio" name="isActive" th:checked="${product.isActive} == true" value="true" id="active" checked="checked"/>
+              <label for="active">Active</label>
+              <input type="radio" name="isActive" th:checked="${product.isActive} == false" value="false" id="inactive"/>
+              <label for="inactive">Inactive</label>
+            </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="4" name="description"
+                    th:text="${product.description}" required></textarea>
+        </div>
+
+        <!-- Price, Discount, Discount Price -->
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" name="price"
+                   th:value="${product.price}" required>
+          </div>
+          <div class="col-md-4">
+  <label class="form-label">Discount (%)</label>
+  <div class="input-group">
+    <input type="number" class="form-control" name="discount" id="discount"
+           th:value="${product.discount}">
+    <span class="input-group-text">%</span>
+  </div>
+</div>
+          <div class="col-md-4">
+  <label class="form-label custom-label">Discount Price</label>
+  <input type="number" class="form-control" name="discountPrice"
+         th:value="${product.discountPrice}" readonly>
+</div>
+
+        </div>
+
+        <!-- Stock & Upload Image -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Stock</label>
+            <input type="text" class="form-control" name="stock"
+                   th:value="${product.stock}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Upload Image</label>
+            <input class="form-control" type="file" name="file">
+            <div class="mt-2" th:if="${product.image != null}">
+              <img th:src="@{'/Product_img/' + ${product.image} + '?v=' + ${#dates.createNow().getTime()}}"
+     class="img-thumbnail" style="width: 100px;">
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-success px-4">
+            <i class="bi bi-cloud-upload-fill me-1"></i> Update Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</section>
+</body>
+</html>

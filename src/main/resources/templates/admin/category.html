@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Category</title>
+</head>
+<body>
+<section>
+
+<!-- Main Content -->
+<div class="container mt-5">
+
+  <!-- ✅ Alert Messages Section -->
+  <div class="row">
+    <div class="col-md-12">
+      <div th:if="${session.succMsg}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> [[${session.succMsg}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+      </div>
+
+      <div th:if="${session.errorMsg}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> [[${session.errorMsg}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Add Category Form (30%) -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header text-black text-center">
+          <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add Category</h5>
+        </div>
+        <div class="card-body">
+          <form action="/admin/saveCategory" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label for="categoryName" class="form-label">Enter Category Name</label>
+              <input type="text" class="form-control" id="categoryName" placeholder="Enter category name" name="name" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Status</label><br/>
+              <input type="radio" name="isActive" value="true" id="active" checked="checked"/>
+              <label for="active">Active</label>
+              <input type="radio" name="isActive" value="false" id="inactive"/>
+              <label for="inactive">Inactive</label>
+            </div>
+
+            <div class="mb-3">
+              <label for="categoryImage" class="form-label">Upload Category Image</label>
+              <input class="form-control" type="file" name="file" id="categoryImage" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+              <i class="bi bi-save2 me-1"></i> Save Category
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+   <!-- Category Details Table (70%) -->
+<div class="col-md-8">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Category Details</h5>
+    </div>
+    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+      <table class="table table-bordered table-striped mb-0">
+        <thead>
+          <tr align="center">
+            <th>SL No</th>
+            <th>Category Name</th>
+            <th>Image</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody align="center">
+          <tr th:each="cat, c : ${categorys}">
+            <td th:text="${c.count}"></td>
+            <td th:text="${cat.name}"></td>
+            <td>
+             
+             
+              <img th:src="@{'/Category_img/' + ${cat.imageName} + '?v=' + ${#dates.createNow().getTime()}}" width="50" height="50">
+
+            </td>
+            <td>
+              <span th:classappend="${cat.isActive} ? 'badge bg-success' : 'badge bg-danger'">
+                <span th:text="${cat.isActive} ? 'Active' : 'Inactive'">Status</span>
+              </span>
+            </td>
+            <td>
+              <a th:href="@{'/admin/loadEditCategory/' + ${cat.id}}" class="btn btn-warning btn-sm">
+                <i class="bi bi-pencil-square me-1"></i> Edit
+              </a>
+              <a th:href="@{'/admin/deleteCategory/' + ${cat.id}}" class="btn btn-danger btn-sm">
+                <i class="bi bi-trash-fill me-1"></i> Delete
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+</section>
+</body>
+</html>

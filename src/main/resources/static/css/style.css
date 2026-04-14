@@ -1,0 +1,22 @@
+@charset "UTF-8";
+.card-custom {
+      color: white;
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border-radius: 15px;
+      text-decoration: none;
+    }
+    .card-custom:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-decoration: none;
+      color: white;
+    }
+
+    .bg-gradient-blue { background: linear-gradient(45deg, #2196f3, #21cbf3); }
+    .bg-gradient-green { background: linear-gradient(45deg, #4caf50, #81c784); }
+    .bg-gradient-orange { background: linear-gradient(45deg, #ff9800, #ffb74d); }
+    .bg-gradient-red { background: linear-gradient(45deg, #f44336, #e57373); }
+    .bg-gradient-purple { background: linear-gradient(45deg, #673ab7, #9575cd); }
+    .bg-gradient-dark { background: linear-gradient(45deg, #37474f, #607d8b); }

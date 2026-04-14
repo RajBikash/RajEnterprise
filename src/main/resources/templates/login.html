@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+ 
+</head>
+<body>
+<section>
+
+<div class="container-fluid vh-100 ">
+  <div class="row h-70">
+    
+    <!-- Left side image -->
+    <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center bg-light">
+      <img src="image/log-img.jpg" class="img-fluid w-75" alt="Login Image">
+    </div>
+
+    <!-- Right side form -->
+    <div class="col-md-5 mt-5 p-5 d-flex align-items-center justify-content-center shadow p-3 mb-5 bg-body-tertiary rounded">
+      <div class="w-75">
+        <h3 class="text-center mb-4">Login to Your Account</h3>
+		<hr class="text-primary border-4 opacity-100">
+        
+        <div th:if="${param.error}" class="alert alert-danger text-center">[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]</div>
+        
+        <div th:if="${param.logout}" class="alert alert-success">Logout Successfully</div>
+        
+        <form action="/login" method="post">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email" required name="username">
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" placeholder="Password" required name="password">
+          </div>
+
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+
+          <div class="text-center">
+            <a href="/forgot-password" class="d-block mb-2">Forgotten password?</a>
+            <span>Don't have an account? <a th:href="@{/register}">Register</a></span>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+</section>
+
+</body>
+</html>

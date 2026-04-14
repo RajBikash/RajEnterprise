@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Users</title>
+  <!-- Bootstrap Bundle JS (for alert dismiss functionality) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    .table-dark-blur {
+      backdrop-filter: blur(6px);
+      background-color: rgba(33, 37, 41, 0.85); /* semi-transparent dark */
+      color: white;
+    }
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<section>
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">👤 User List</h2>
+ <hr class="text-primary border-4 opacity-80">
+    
+    <!-- ✅ Success Alert -->
+    <th:block th:if="${session.succMsg}">
+      <div class="alert alert-success alert-dismissible fade show text-center fw-bold" role="alert">
+        [[${session.succMsg}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+    </th:block>
+
+    <!-- ✅ Error Alert -->
+    <th:block th:if="${session.errorMsg}">
+      <div class="alert alert-danger alert-dismissible fade show text-center fw-bold" role="alert">
+        [[${session.errorMsg}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+    </th:block>
+
+    <div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle text-center shadow-sm">
+    <thead class="table-dark-blur">
+      <tr>
+        <th scope="col">SL No</th>
+        <th scope="col">Profile</th>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Mobile No</th>
+        <th scope="col">Address</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="u, iterStat : ${users}">
+        <td th:text="${iterStat.index + 1}"></td>
+
+        <!-- Profile image as box -->
+<td>
+  <div class="d-flex justify-content-center">
+    <img th:src="@{'/uploads/profile_img/' + ${u.profileImage}}"
+         alt="User Image"
+         class="img-thumbnail border"
+         style="width: 60px; height: 60px; object-fit: cover;">
+  </div>
+</td>
+
+
+        <td th:text="${u.name}"></td>
+        <td th:text="${u.email}"></td>
+        <td th:text="${u.modileNumber}"></td>
+        <td th:utext="${u.address + '<br>' + u.city + ', ' + u.state + ' - ' + u.pincode}"></td>
+
+ <!-- ✅ Status Badge -->
+<td>
+  <span th:text="${u.isEnable} ? 'Active' : 'In Active'"
+        th:classappend="${u.isEnable} ? 'status-badge bg-success text-white' : 'status-badge bg-danger text-white'">
+  </span>
+</td>
+
+<!-- ✅ Only Active/In Active Button -->
+<td>
+  <div class="d-flex justify-content-center align-items-center gap-1 flex-nowrap">
+
+    <!-- Show only if user is active -->
+    <a th:if="${u.isEnable}" 
+       th:href="@{'/admin/updatestatus?status=false&id=' + ${u.id}}"
+       class="btn btn-sm btn-danger">In Active</a>
+
+    <!-- Show only if user is inactive -->
+    <a th:unless="${u.isEnable}" 
+       th:href="@{'/admin/updatestatus?status=true&id=' + ${u.id}}"
+       class="btn btn-sm btn-success">Active</a>
+       
+  </div>
+</td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</section>
+</body>
+</html>
